@@ -120,7 +120,7 @@ services:
   task-runners:
     build:
       context: .
-      dockerfile: Dockerfile.runner
+      dockerfile: Dockerfile.python3.runner
       args:
         PIP_PACKAGES: `${PIP_PACKAGES}
     container_name: n8n-runner

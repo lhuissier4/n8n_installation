@@ -41,13 +41,15 @@ function Get-EnvValue {
 # Logique DEV / PROD
 $devLocal = (Get-EnvValue "DEV_LOCAL" "true").ToLower() -eq "true"
 
-if ($devLocal) {
+if ($devLocal) { # ne marche que en http
     
-    $N8N_EDITOR_BASE_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}:`${N8N_PORT}/"
-    $WEBHOOK_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}:`${N8N_PORT}/"
+    $N8N_EDITOR_BASE_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}:`${N8N_PORT}`${N8N_PATH}"
+    $WEBHOOK_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}:`${N8N_PORT}`${N8N_PATH}"
     $N8N_ENV_VARS =@"
 
       N8N_HOST: localhost
+      N8N_PATH: /
+      N8N_PROTOCOL: http
 "@
 }
 else {
@@ -55,6 +57,7 @@ else {
 
       N8N_HOST: `${N8N_HOST}
       N8N_PATH: `${N8N_PATH}
+      N8N_PROTOCOL: `${N8N_PROTOCOL}
 "@
     $N8N_EDITOR_BASE_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}`${N8N_PATH}"
     $WEBHOOK_URL         = "`${N8N_PROTOCOL}://`${N8N_HOST}`${N8N_PATH}"
@@ -85,7 +88,6 @@ services:
     restart: always
     environment:$N8N_ENV_VARS
       N8N_PORT: `${N8N_PORT}
-      N8N_PROTOCOL: `${N8N_PROTOCOL}
       NODE_ENV: production
 
       N8N_EDITOR_BASE_URL: $N8N_EDITOR_BASE_URL

@@ -42,18 +42,21 @@ DEV_LOCAL="$(get_env_value "DEV_LOCAL" "true")"
 DEV_LOCAL="$(echo "$DEV_LOCAL" | tr '[:upper:]' '[:lower:]')"
 
 if [ "$DEV_LOCAL" = "true" ]; then
-  N8N_EDITOR_BASE_URL='${N8N_PROTOCOL}://${N8N_HOST}:${N8N_PORT}/'
-  WEBHOOK_URL='${N8N_PROTOCOL}://${N8N_HOST}:${N8N_PORT}/'
+  N8N_EDITOR_BASE_URL='${N8N_PROTOCOL}://${N8N_HOST}:${N8N_PORT}${N8N_PATH}'
+  WEBHOOK_URL='${N8N_PROTOCOL}://${N8N_HOST}:${N8N_PORT}${N8N_PATH}'
 
   N8N_ENV_VARS="
-      N8N_HOST: localhost"
+      N8N_HOST: localhost
+      N8N_PATH: /
+      N8N_PROTOCOL: http"
 else
   N8N_EDITOR_BASE_URL='${N8N_PROTOCOL}://${N8N_HOST}${N8N_PATH}'
   WEBHOOK_URL='${N8N_PROTOCOL}://${N8N_HOST}${N8N_PATH}'
 
   N8N_ENV_VARS="
       N8N_HOST: \${N8N_HOST}
-      N8N_PATH: \${N8N_PATH}"
+      N8N_PATH: \${N8N_PATH}
+      N8N_PROTOCOL: \${N8N_PROTOCOL}"
 fi
 
 # Génération du YAML
@@ -81,7 +84,6 @@ services:
     restart: always
     environment:$N8N_ENV_VARS
       N8N_PORT: \${N8N_PORT}
-      N8N_PROTOCOL: \${N8N_PROTOCOL}
       NODE_ENV: production
 
       N8N_EDITOR_BASE_URL: $N8N_EDITOR_BASE_URL

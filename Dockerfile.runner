@@ -1,0 +1,15 @@
+FROM n8nio/runners:latest
+
+ARG PIP_PACKAGES
+
+USER root
+
+# Installer dans le venv utilisé par n8n
+
+RUN python3 -m venv /opt/runners/task-runner-python/.venv && \
+/opt/runners/task-runner-python/.venv/bin/pip install --no-cache-dir ${PIP_PACKAGES}
+
+# Vérification
+RUN /opt/runners/task-runner-python/.venv/bin/python -c "import pandas; print('pandas OK')"
+
+USER root

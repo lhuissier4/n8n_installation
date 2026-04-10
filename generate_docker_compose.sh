@@ -2,33 +2,39 @@
 
 # Script: generate-docker-compose.sh
 
-ENV_FILE="${1:-.env}"
+ENV_TYPE="$1"
 OUTPUT_FILE="${2:-docker-compose.yaml}"
 
-# Vérifie que le fichier existe
-if [ ! -f "$ENV_FILE" ]; then
-  echo "Fichier .env introuvable"
+# Vérification paramètre
+if [[ "$ENV_TYPE" != "dev" && "$ENV_TYPE" != "prod" ]]; then
+  echo "Usage: $0 [dev|prod] [output_file]"
   exit 1
 fi
 
-# Charger les variables du .env (sans les exporter globalement)
+ENV_FILE="./.env.exemple"
+
+# Vérifie que le fichier existe
+if [ ! -f "$ENV_FILE" ]; then
+  echo "Fichier $ENV_FILE introuvable"
+  exit 1
+fi
+
+# Lecture du .env
 declare -A envVars
 
 while IFS='=' read -r key value; do
-  # Nettoyage
   key="$(echo "$key" | xargs)"
   value="$(echo "$value" | xargs)"
 
-  # Ignore commentaires et lignes vides
   [[ -z "$key" || "$key" =~ ^# ]] && continue
 
   envVars["$key"]="$value"
 done < "$ENV_FILE"
 
-# Fonction équivalente à Get-EnvValue
+# Fonction utilitaire
 get_env_value() {
   local name="$1"
-  local default="$2"
+  local default="${2:-}"
 
   if [[ -n "${envVars[$name]}" ]]; then
     echo "${envVars[$name]}"
@@ -37,29 +43,19 @@ get_env_value() {
   fi
 }
 
-# DEV / PROD
-DEV_LOCAL="$(get_env_value "DEV_LOCAL" "true")"
-DEV_LOCAL="$(echo "$DEV_LOCAL" | tr '[:upper:]' '[:lower:]')"
+# DEV / PROD logique
+if [ "$ENV_TYPE" = "dev" ]; then
+  N8N_EDITOR_BASE_URL='http://127.0.0.1:${N8N_PORT}/'
+  WEBHOOK_URL='http://127.0.0.1:${N8N_PORT}/'
 
-if [ "$DEV_LOCAL" = "true" ]; then
-  N8N_EDITOR_BASE_URL='${N8N_PROTOCOL}://${N8N_HOST}:${N8N_PORT}${N8N_PATH}'
-  WEBHOOK_URL='${N8N_PROTOCOL}://${N8N_HOST}:${N8N_PORT}${N8N_PATH}'
-
-  N8N_ENV_VARS="
-      N8N_HOST: localhost
-      N8N_PATH: /
-      N8N_PROTOCOL: http"
 else
   N8N_EDITOR_BASE_URL='${N8N_PROTOCOL}://${N8N_HOST}${N8N_PATH}'
   WEBHOOK_URL='${N8N_PROTOCOL}://${N8N_HOST}${N8N_PATH}'
 
-  N8N_ENV_VARS="
-      N8N_HOST: \${N8N_HOST}
-      N8N_PATH: \${N8N_PATH}
-      N8N_PROTOCOL: \${N8N_PROTOCOL}"
+
 fi
 
-# Génération du YAML
+# Génération YAML
 cat > "$OUTPUT_FILE" <<EOF
 services:
 
@@ -82,8 +78,8 @@ services:
   n8n:
     image: n8nio/n8n:latest
     restart: always
-    environment:$N8N_ENV_VARS
-      N8N_PORT: \${N8N_PORT}
+    environment:
+      N8N_PROTOCOL: \${N8N_PROTOCOL}
       NODE_ENV: production
 
       N8N_EDITOR_BASE_URL: $N8N_EDITOR_BASE_URL
@@ -99,11 +95,6 @@ services:
 
       N8N_RUNNERS_MODE: external
       N8N_RUNNERS_AUTH_TOKEN: \${N8N_RUNNERS_AUTH_TOKEN}
-      N8N_RUNNERS_BROKER_LISTEN_ADDRESS: 0.0.0.0
-      N8N_RUNNERS_STDLIB_ALLOW: "*"
-      N8N_RUNNERS_EXTERNAL_ALLOW: "*"
-      N8N_RUNNERS_ALLOW_BUILTIN: "*"
-      N8N_RUNNERS_ALLOW_EXTERNAL: "*"
 
     ports:
       - "\${N8N_PORT}:5678"
@@ -135,4 +126,4 @@ volumes:
   postgres_data:
 EOF
 
-echo "docker-compose.yaml généré avec succès."
+echo "docker-compose.yaml généré pour l'environnement: $ENV_TYPE"

@@ -1,13 +1,21 @@
 # Script: generate-docker-compose.ps1
 
 param (
-    [string]$EnvFile = ".env",
+    [string]$EnvType,
     [string]$OutputFile = "docker-compose.yaml"
 )
 
+# Vérification paramètre
+if ($EnvType -ne "dev" -and $EnvType -ne "prod") {
+    Write-Error "Usage: .\generate-docker-compose.ps1 [dev|prod] [output_file]"
+    exit 1
+}
+
+$EnvFile = ".env.exemple"
+
 # Vérifie que le fichier existe
 if (!(Test-Path $EnvFile)) {
-    Write-Error "Fichier .env introuvable"
+    Write-Error "Fichier $EnvFile introuvable"
     exit 1
 }
 
@@ -38,29 +46,14 @@ function Get-EnvValue {
     return $Default
 }
 
-# Logique DEV / PROD
-$devLocal = (Get-EnvValue "DEV_LOCAL" "true").ToLower() -eq "true"
-
-if ($devLocal) { # ne marche que en http
-    
-    $N8N_EDITOR_BASE_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}:`${N8N_PORT}`${N8N_PATH}"
-    $WEBHOOK_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}:`${N8N_PORT}`${N8N_PATH}"
-    $N8N_ENV_VARS =@"
-
-      N8N_HOST: localhost
-      N8N_PATH: /
-      N8N_PROTOCOL: http
-"@
+# DEV / PROD logique (aligné Bash)
+if ($EnvType -eq "dev") {
+    $N8N_EDITOR_BASE_URL = 'http://127.0.0.1:${N8N_PORT}/'
+    $WEBHOOK_URL         = 'http://127.0.0.1:${N8N_PORT}/'
 }
 else {
-    $N8N_ENV_VARS=@"
-
-      N8N_HOST: `${N8N_HOST}
-      N8N_PATH: `${N8N_PATH}
-      N8N_PROTOCOL: `${N8N_PROTOCOL}
-"@
-    $N8N_EDITOR_BASE_URL = "`${N8N_PROTOCOL}://`${N8N_HOST}`${N8N_PATH}"
-    $WEBHOOK_URL         = "`${N8N_PROTOCOL}://`${N8N_HOST}`${N8N_PATH}"
+    $N8N_EDITOR_BASE_URL = '${N8N_PROTOCOL}://${N8N_HOST}${N8N_PATH}'
+    $WEBHOOK_URL         = '${N8N_PROTOCOL}://${N8N_HOST}${N8N_PATH}'
 }
 
 # Génération YAML
@@ -86,8 +79,8 @@ services:
   n8n:
     image: n8nio/n8n:latest
     restart: always
-    environment:$N8N_ENV_VARS
-      N8N_PORT: `${N8N_PORT}
+    environment:
+      N8N_PROTOCOL: `${N8N_PROTOCOL}
       NODE_ENV: production
 
       N8N_EDITOR_BASE_URL: $N8N_EDITOR_BASE_URL
@@ -103,11 +96,6 @@ services:
 
       N8N_RUNNERS_MODE: external
       N8N_RUNNERS_AUTH_TOKEN: `${N8N_RUNNERS_AUTH_TOKEN}
-      N8N_RUNNERS_BROKER_LISTEN_ADDRESS: 0.0.0.0
-      N8N_RUNNERS_STDLIB_ALLOW: "*"
-      N8N_RUNNERS_EXTERNAL_ALLOW: "*"
-      N8N_RUNNERS_ALLOW_BUILTIN: "*"
-      N8N_RUNNERS_ALLOW_EXTERNAL: "*"
 
     ports:
       - "`${N8N_PORT}:5678"
@@ -141,5 +129,4 @@ volumes:
 
 Set-Content -Path $OutputFile -Value $compose -Encoding UTF8
 
-Write-Host "docker-compose.yml généré avec succès."
-
+Write-Host "docker-compose.yaml généré pour l'environnement: $EnvType"

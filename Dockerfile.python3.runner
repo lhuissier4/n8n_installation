@@ -1,15 +1,45 @@
-FROM n8nio/runners:latest
+FROM python:3.13-alpine AS python-dependencies
 
-ARG PIP_PACKAGES
+RUN apk add --no-cache \
+    build-base \
+    gcc \
+    g++ \
+    gfortran \
+    musl-dev \
+    linux-headers \
+    openblas-dev \
+    lapack-dev
+
+RUN pip install --no-cache-dir uv
+
+WORKDIR /app
+
+COPY pyproject.toml uv.lock .python-version ./
+
+RUN uv venv /app/.venv
+
+ENV VIRTUAL_ENV=/app/.venv
+ENV PATH="/app/.venv/bin:${PATH}"
+
+RUN uv sync --frozen --no-dev
+
+
+FROM n8nio/runners:2.17.7
 
 USER root
 
-# Installer dans le venv utilisé par n8n
+COPY --from=python-dependencies \
+    /usr/lib/libgomp.so.1 \
+    /usr/lib/libstdc++.so.6 \
+    /usr/lib/libopenblas.so.3 \
+    /usr/lib/liblapack.so.3 \
+    /usr/lib/
 
-RUN python3 -m venv /opt/runners/task-runner-python/.venv && \
-/opt/runners/task-runner-python/.venv/bin/pip install --no-cache-dir ${PIP_PACKAGES}
+COPY --from=python-dependencies \
+    /app/.venv \
+    /opt/runners/task-runner-python/.venv
 
-# Vérification
-RUN /opt/runners/task-runner-python/.venv/bin/python -c "import pandas; print('pandas OK')"
+COPY n8n-task-runners.json /etc/n8n-task-runners.json
 
-USER root
+USER runner
+

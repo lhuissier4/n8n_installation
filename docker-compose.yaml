@@ -16,22 +16,6 @@ services:
       retries: 20
       start_period: 40s
 
-  timescaledb:
-    image: timescale/timescaledb:latest-pg17
-    restart: always
-    environment:
-      POSTGRES_USER: ${TIMESCALEDB_USER}
-      POSTGRES_PASSWORD: ${TIMESCALEDB_PASSWORD}
-      POSTGRES_DB: ${TIMESCALEDB_DB}
-    volumes:
-      - timescaledb_n8n_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${TIMESCALEDB_USER} -d ${TIMESCALEDB_DB}"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-      start_period: 40s
-
   n8n:
     image: n8nio/n8n:latest
     restart: always
@@ -58,6 +42,12 @@ services:
       N8N_RUNNERS_ALLOW_BUILTIN: "*"
       N8N_RUNNERS_ALLOW_EXTERNAL: "*"
 
+      N8N_METRICS: "true"
+      N8N_METRICS_INCLUDE_DEFAULT_METRICS: "true"
+      N8N_METRICS_INCLUDE_WORKFLOW_ID_LABEL: "true"
+      N8N_METRICS_INCLUDE_NODE_TYPE_LABEL: "true"
+      N8N_METRICS_INCLUDE_CREDENTIAL_TYPE_LABEL: "true"
+
     ports:
       - "${N8N_PORT}:5678"
 
@@ -66,8 +56,6 @@ services:
 
     depends_on:
       postgres:
-        condition: service_healthy
-      timescaledb:
         condition: service_healthy
 
   task-runners:
@@ -84,22 +72,35 @@ services:
     depends_on:
       - n8n
 
+  prometheus:
+    image: prom/prometheus:latest
+    restart: always
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+    depends_on:
+      - n8n
+
   grafana:
     hostname: grafana
-    image: grafana/grafana:5.2.2
+    image: grafana/grafana:latest
     restart: always
     ports:
       - "3000:3000"
     volumes:
       - ./dashboards:/var/lib/grafana/dashboards
+      - ./grafana/provisioning:/etc/grafana/provisioning
     environment:
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
       - GF_AUTH_ANONYMOUS_ENABLED=true
       - GF_AUTH_BASIC_ENABLED=false
     depends_on:
-      timescaledb:
-        condition: service_healthy
+      - prometheus
 
 volumes:
   postgres_n8n_data:
-  timescaledb_n8n_data:
+  prometheus_data:

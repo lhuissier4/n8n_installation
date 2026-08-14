@@ -1,0 +1,178 @@
+{
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "description": "Page d'accueil centrale — navigation vers les dashboards spécialisés",
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "id": 7,
+    "links": [],
+    "panels": [
+      {
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 1,
+        "options": {
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<div style=\"text-align:center;padding:22px 0 12px 0;font-family:'Inter','Helvetica Neue',sans-serif;\">\n  <div style=\"margin-bottom:16px;\">\n    <img src=\"https://n8n.io/brandguidelines/logo-dark.svg\"\n         alt=\"n8n logo\"\n         style=\"height:56px;object-fit:contain;filter:brightness(1.1) drop-shadow(0 2px 12px #ef640088);\" />\n  </div>\n  <div style=\"display:inline-flex;align-items:center;gap:10px;margin-bottom:10px;\">\n    <div style=\"width:8px;height:8px;background:#ef6400;border-radius:50%;box-shadow:0 0 8px #ef6400;\"></div>\n    <span style=\"color:#ef6400;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;\">Supervision n8n</span>\n    <div style=\"width:8px;height:8px;background:#ef6400;border-radius:50%;box-shadow:0 0 8px #ef6400;\"></div>\n  </div>\n  <h1 style=\"color:#f8fafc;font-size:28px;font-weight:800;margin:0 0 8px 0;letter-spacing:-0.8px;\">Centre de Commandement</h1>\n  <p style=\"color:#64748b;font-size:14px;margin:0;\">Sélectionnez un domaine pour accéder au tableau de bord spécialisé</p>\n</div>",
+          "mode": "html"
+        },
+        "pluginVersion": "12.3.2",
+        "title": "",
+        "transparent": true,
+        "type": "text"
+      },
+      {
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 0,
+          "y": 4
+        },
+        "id": 2,
+        "options": {
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<a href=\"/d/N8N-Workflows-Enhanced/n8n-workflows-e28094-analytics\" style=\"text-decoration:none;display:block;width:100%;height:100%;\">\n<div style=\"width:100%;height:100%;min-height:220px;background:linear-gradient(145deg,#0f2340 0%,#111318 100%);border:1px solid #2563eb;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-sizing:border-box;cursor:pointer;box-shadow:0 4px 32px #2563eb33;font-family:'Inter','Helvetica Neue',sans-serif;position:relative;overflow:hidden;\" onmouseover=\"this.style.transform='translateY(-5px)';this.style.boxShadow='0 16px 48px #2563eb66'\" onmouseout=\"this.style.transform='translateY(0)';this.style.boxShadow='0 4px 32px #2563eb33'\">\n  <div style=\"position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,#2563eb22 0%,transparent 70%);border-radius:50%;pointer-events:none;\"></div>\n  <div style=\"font-size:54px;margin-bottom:14px;line-height:1;filter:drop-shadow(0 2px 8px #2563eb88);\">🖥️</div>\n  <h2 style=\"color:#f0f4ff;font-size:21px;font-weight:700;margin:0 0 6px 0;letter-spacing:-0.3px;\">Supervision fonctionnelle</h2>\n  <p style=\"color:#93c5fd;font-size:13px;text-align:center;margin:0 0 18px 0;line-height:1.5;\">Surveillance des workflows</p>\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;\">\n    <span style=\"background:rgba(37,99,235,0.2);color:#60a5fa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #2563eb55;\">Synthèse</span><span style=\"background:rgba(37,99,235,0.2);color:#60a5fa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #2563eb55;\">Queue</span><span style=\"background:rgba(37,99,235,0.2);color:#60a5fa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #2563eb55;\">Erreurs</span><span style=\"background:rgba(37,99,235,0.2);color:#60a5fa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #2563eb55;\">Réseau</span>\n  </div>\n  <div style=\"margin-top:20px;color:#93c5fd;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;\">Ouvrir →</div>\n</div>\n</a>",
+          "mode": "html"
+        },
+        "pluginVersion": "12.3.2",
+        "title": "",
+        "transparent": true,
+        "type": "text"
+      },
+      {
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 12,
+          "y": 4
+        },
+        "id": 3,
+        "options": {
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<a href=\"/d/ad7bmjk2/n8n-e28094-distribution-des-temps-d-execution\" style=\"text-decoration:none;display:block;width:100%;height:100%;\">\n<div style=\"width:100%;height:100%;min-height:220px;background:linear-gradient(145deg,#0f2a1a 0%,#111318 100%);border:1px solid #16a34a;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-sizing:border-box;cursor:pointer;box-shadow:0 4px 32px #16a34a33;font-family:'Inter','Helvetica Neue',sans-serif;position:relative;overflow:hidden;\" onmouseover=\"this.style.transform='translateY(-5px)';this.style.boxShadow='0 16px 48px #16a34a66'\" onmouseout=\"this.style.transform='translateY(0)';this.style.boxShadow='0 4px 32px #16a34a33'\">\n  <div style=\"position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,#16a34a22 0%,transparent 70%);border-radius:50%;pointer-events:none;\"></div>\n  <div style=\"font-size:54px;margin-bottom:14px;line-height:1;filter:drop-shadow(0 2px 8px #16a34a88);\">🚀</div>\n  <h2 style=\"color:#f0f4ff;font-size:21px;font-weight:700;margin:0 0 6px 0;letter-spacing:-0.3px;\">Workflows & Analyse</h2>\n  <p style=\"color:#86efac;font-size:13px;text-align:center;margin:0 0 18px 0;line-height:1.5;\">Centré sur le détail d'un workflow </p>\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;\">\n    <span style=\"background:rgba(22,163,74,0.2);color:#4ade80;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #16a34a55;\">Durée</span><span style=\"background:rgba(22,163,74,0.2);color:#4ade80;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #16a34a55;\">Erreurs</span><span style=\"background:rgba(22,163,74,0.2);color:#4ade80;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #16a34a55;\">Nodes</span><span style=\"background:rgba(22,163,74,0.2);color:#4ade80;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #16a34a55;\">logs</span>\n  </div>\n  <div style=\"margin-top:20px;color:#86efac;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;\">Ouvrir →</div>\n</div>\n</a>",
+          "mode": "html"
+        },
+        "pluginVersion": "12.3.2",
+        "title": "",
+        "transparent": true,
+        "type": "text"
+      },
+      {
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 0,
+          "y": 16
+        },
+        "id": 4,
+        "options": {
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<a href=\"/d/n8n-accounts-v1/n8n-e28094-comptes-utilisateurs\" style=\"text-decoration:none;display:block;width:100%;height:100%;\">\n<div style=\"width:100%;height:100%;min-height:220px;background:linear-gradient(145deg,#2a0f0f 0%,#111318 100%);border:1px solid #dc2626;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-sizing:border-box;cursor:pointer;box-shadow:0 4px 32px #dc262633;font-family:'Inter','Helvetica Neue',sans-serif;position:relative;overflow:hidden;\" onmouseover=\"this.style.transform='translateY(-5px)';this.style.boxShadow='0 16px 48px #dc262666'\" onmouseout=\"this.style.transform='translateY(0)';this.style.boxShadow='0 4px 32px #dc262633'\">\n  <div style=\"position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,#dc262622 0%,transparent 70%);border-radius:50%;pointer-events:none;\"></div>\n  <div style=\"font-size:54px;margin-bottom:14px;line-height:1;filter:drop-shadow(0 2px 8px #dc262688);\">🔐</div>\n  <h2 style=\"color:#f0f4ff;font-size:21px;font-weight:700;margin:0 0 6px 0;letter-spacing:-0.3px;\">Comptes & Equipes</h2>\n  <p style=\"color:#fca5a5;font-size:13px;text-align:center;margin:0 0 18px 0;line-height:1.5;\">Statistiques des usagers</p>\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;\">\n    <span style=\"background:rgba(220,38,38,0.2);color:#f87171;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #dc262655;\">Equipes</span><span style=\"background:rgba(220,38,38,0.2);color:#f87171;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #dc262655;\">Répartitions des workflows</span><span style=\"background:rgba(220,38,38,0.2);color:#f87171;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #dc262655;\">Activités</span>\n  </div>\n  <div style=\"margin-top:20px;color:#fca5a5;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;\">Ouvrir →</div>\n</div>\n</a>",
+          "mode": "html"
+        },
+        "pluginVersion": "12.3.2",
+        "title": "",
+        "transparent": true,
+        "type": "text"
+      },
+      {
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 12,
+          "w": 12,
+          "x": 12,
+          "y": 16
+        },
+        "id": 5,
+        "options": {
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
+          },
+          "content": "<a href=\"/d/k8s-001/kubernetes\" style=\"text-decoration:none;display:block;width:100%;height:100%;\">\n<div style=\"width:100%;height:100%;min-height:220px;background:linear-gradient(145deg,#1a0f2e 0%,#111318 100%);border:1px solid #7c3aed;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;box-sizing:border-box;cursor:pointer;box-shadow:0 4px 32px #7c3aed33;font-family:'Inter','Helvetica Neue',sans-serif;position:relative;overflow:hidden;\" onmouseover=\"this.style.transform='translateY(-5px)';this.style.boxShadow='0 16px 48px #7c3aed66'\" onmouseout=\"this.style.transform='translateY(0)';this.style.boxShadow='0 4px 32px #7c3aed33'\">\n  <div style=\"position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,#7c3aed22 0%,transparent 70%);border-radius:50%;pointer-events:none;\"></div>\n  <div style=\"font-size:54px;margin-bottom:14px;line-height:1;filter:drop-shadow(0 2px 8px #7c3aed88);\">☁️</div>\n  <h2 style=\"color:#f0f4ff;font-size:21px;font-weight:700;margin:0 0 6px 0;letter-spacing:-0.3px;\">Kubernetes & Cloud</h2>\n  <p style=\"color:#c4b5fd;font-size:13px;text-align:center;margin:0 0 18px 0;line-height:1.5;\">Supervision technique de conteneurs n8n</p>\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;justify-content:center;\">\n    <span style=\"background:rgba(124,58,237,0.2);color:#a78bfa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #7c3aed55;\">Pods</span><span style=\"background:rgba(124,58,237,0.2);color:#a78bfa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #7c3aed55;\">Nodes</span><span style=\"background:rgba(124,58,237,0.2);color:#a78bfa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #7c3aed55;\">Namespaces</span><span style=\"background:rgba(124,58,237,0.2);color:#a78bfa;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;border:1px solid #7c3aed55;\">HPA</span>\n  </div>\n  <div style=\"margin-top:20px;color:#c4b5fd;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;\">Ouvrir →</div>\n</div>\n</a>",
+          "mode": "html"
+        },
+        "pluginVersion": "12.3.2",
+        "title": "",
+        "transparent": true,
+        "type": "text"
+      }
+    ],
+    "preload": false,
+    "refresh": "30s",
+    "schemaVersion": 42,
+    "tags": [
+      "home",
+      "landing",
+      "navigation"
+    ],
+    "templating": {
+      "list": []
+    },
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timepicker": {
+      "hidden": true
+    },
+    "timezone": "browser",
+    "title": "🏠 Accueil — Centre de Supervision",
+    "uid": "home-landing-v1",
+    "version": 12
+  }
